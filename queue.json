@@ -7,7 +7,7 @@
       "timezone": "Central time",
       "localDate": "2026-12-31",
       "localTime": "00:00",
-      "status": "queued",
+      "status": "removed",
       "queueOrder": 0,
       "streamingLinks": [
         {
