@@ -1,0 +1,20 @@
+{
+  "releases": [
+    {
+      "id": "next-release",
+      "title": "Life by the Moment",
+      "releaseAt": "2026-12-31T06:00:00.000Z",
+      "timezone": "Central time",
+      "localDate": "2026-12-31",
+      "localTime": "00:00",
+      "status": "queued",
+      "queueOrder": 0,
+      "streamingLinks": [
+        {
+          "label": "Pre-save on Spotify",
+          "url": "https://open.spotify.com/artist/2UNQXctIgF4048I6s35vWh"
+        }
+      ]
+    }
+  ]
+}
