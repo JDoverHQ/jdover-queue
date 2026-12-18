@@ -1,0 +1,43 @@
+name: Publish queue
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  publish:
+    if: github.event.issue.title == 'Publish J.Dover queue' && (github.event.issue.user.login == 'Jdoverofficial' || github.event.issue.user.login == 'PhaenonTG')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate and write the queue
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: node scripts/publish-queue.mjs
+      - name: Commit the queue
+        run: |
+          git config user.name "Jdoverofficial"
+          git config user.email "368613702+Jdoverofficial@users.noreply.github.com"
+          git add queue.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "Publish the release queue."
+          git push
+      - name: Close the request
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue close "${{ github.event.issue.number }}" --comment "Published. Visitors will see this song title and release date."
+      - name: Report a rejected queue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue comment "${{ github.event.issue.number }}" --body "That queue could not be published. Nothing on the site was changed."
